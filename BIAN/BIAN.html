@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Bianca 💙</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #bae6fd; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        /* Card Responsive - Cun kat PC & Phone */
+        .card {
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 4px solid #7dd3fc;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Mute Button Bulat Comel */
+        .mute-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #7dd3fc;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .scene { display: none; }
+        .scene.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1, h2 {
+            color: #0369a1;
+            margin-bottom: 15px;
+            font-size: 22px;
+            padding: 0 5px;
+        }
+
+        p {
+            color: #334155;
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Ruangan Surat Maaf - Boleh scroll kat phone kalau panjang */
+        .apology-text {
+            text-align: justify;
+            white-space: pre-line;
+            font-size: 14px;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 0 8px;
+            border-right: 2px solid #e2e8f0;
+        }
+
+        /* Container Butang - Khas untuk elak bug phone */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            height: 110px; /* Ruang selamat untuk butang lari */
+            width: 100%;
+        }
+
+        button.nav-btn {
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn-yes { 
+            background-color: #38bdf8; 
+            color: white; 
+            z-index: 5;
+        }
+        
+        /* Butang No sentiasa atas YES supaya senang dikesan haptic phone */
+        .btn-no { 
+            background-color: #f87171; 
+            color: white; 
+            position: absolute; 
+            z-index: 20;
+            transition: all 0.15s ease-out;
+        }
+
+        .cat-gif {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .hearts { position: fixed; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; font-size: 18px; animation: floatUp 4s linear infinite; opacity: 0; }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="heartsContainer"></div>
+
+    <button class="mute-btn" id="muteBtn" onclick="toggleMute()">🎵</button>
+
+  <!-- AUDIO PLAYER (FIXED FROM YOUTUBE LINK) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://pub-c5e31b5cdafb419a82116da0d860e27a.r2.dev/superpowers.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        
+       <!-- SCENE 1 -->
+        <div class="scene active" id="scene1">
+            <!-- Guna link Pinterest rasmi yang kau bagi ni -->
+            <img class="cat-gif" src="https://i.pinimg.com/736x/c3/b9/ca/c3b9cae574e095c98ac2532991ab2d95.jpg" alt="Cute Cat Gen Z" style="width: 140px; height: 140px; border-radius: 12px; margin-bottom: 15px; object-fit: cover;">
+            <h1>Hi Sayang... 💙</h1>
+            <p>Welcome to Afiq’s Little World.<br>(Aku ada sesuatu nak bagitahu baby, click enter okay?)</p>
+            <div style="margin-top: 15px;">
+                <button class="nav-btn btn-yes" onclick="startWebsite()">Enter ✨</button>
+            </div>
+        </div>
+
+       <!-- SCENE 2 -->
+        <div class="scene" id="scene2">
+            <!-- Letak link asal kat src untuk loading pertama, dan letak style object-fit: cover -->
+            <img class="cat-gif" id="questionCat" src="https://i.pinimg.com/736x/13/b9/f2/13b9f2edb18bdbfd0624e0f2d968cd5e.jpg" alt="Cute Cat" style="width: 140px; height: 140px; border-radius: 12px; margin-bottom: 15px; object-fit: cover;">
+            <h2 id="questionText">Baby masih marah ke aku? 🥺</h2>
+            <div class="btn-container" id="quizBtnContainer">
+                <button class="nav-btn btn-yes" id="yesBtn" onclick="nextQuestion()">YES</button>
+                <button class="nav-btn btn-no" id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton(event)" onclick="moveNoButton()">NO</button>
+            </div>
+        </div>
+
+       <!-- SCENE 3 -->
+        <div class="scene" id="scene3">
+            <!-- Gambar kucing peluk hati baru kau letak kat sini -->
+            <img class="cat-gif" src="https://i.pinimg.com/736x/cc/76/32/cc76320f78d6030ac69790521ef2f3d5.jpg" alt="Cute Cat Heart" style="width: 140px; height: 140px; border-radius: 12px; margin-bottom: 15px; object-fit: cover;">
+            <h2 style="font-size: 20px;">Untuk BIANCA ADYA MYKA 🕊️❤️</h2>
+            <p class="apology-text">
+                Halo sayang aku Afiq bakal suami baby Insyaallah 💍💙, aku cuma mau bilang aku bangga banget kerna aku dapat baby dalam hidup aku. Happy banget dapat ketemu baby and dapat kenalin baby 🥰. Aku bersyukur yang masih bersama walaupun banyak hal manis pahit kita lalui, tapi Alhamdulillah kita masih bertahan sampe sekarang 🥺🌹. 
+
+                Dan aku tahu selama kita kenal dan bersama banyak hal yang aku buat bikin baby marah.. tapi percayalah sayang, sayang aku itu gak pernah kurang sedikit pun. Dan aku tahu selama kita bersama banyak salah paham kita lalui, tapi aku bersyukur banget kerna kita masih bisa saling pahami dan saling memaafini 💕.
+
+                Aku minta maaf kalau aku banyak kurang nya, aku janji bakalan berusaha jadi yang terbaik demi apa pun cara nya dan aku harap baby juga begitu. Kita sama-sama usaha okie? Insyaallahh dengan berkat usaha kita bisa bangunin masjid kita bersama 🕌✨. Aku bakalan doain tiap hari, tiap solat aku, tiap menit mahupun tiap detik.. dan aku bakalan coba, coba dan coba lagi sampe aku bisa halalkan seseorang wanita yang bernama BIANCA ADYA MYKA 🕊️💍. 
+
+                I love you so much sayang, aku sayang baby dunia akhirat! Aku bakalan cinta baby sepenuh hati aku sampe hujung nyawa aku. I love you always and forever... ♾️❤️✨
+            </p>
+            <div class="btn-container" id="finalBtnContainer">
+                <button class="nav-btn btn-yes" id="maafBtn" onclick="showFinal()">MAAFIN 🥰</button>
+                <button class="nav-btn btn-no" id="nggakBtn" onmouseover="moveNggakButton()" ontouchstart="moveNggakButton(event)" onclick="moveNggakButton()">NGGAK 😜</button>
+            </div>
+        </div>
+
+        <!-- SCENE 4 -->
+        <div class="scene" id="scene4">
+            <!-- Gambar kucing lentok kepala baru kau letak kat sini -->
+            <img class="cat-gif" src="https://i.pinimg.com/736x/dc/87/0f/dc870f434a21679dde13e874151a50b4.jpg" alt="Cute Cat End" style="width: 140px; height: 140px; border-radius: 12px; margin-bottom: 15px; object-fit: cover;">
+            <h1>Yeayyy! Thank you sayang! 🎉</h1>
+            <p style="font-size: 18px; font-weight: bold; color: #0288d1; text-align: center; margin-bottom: 0;">
+                I love you so much Bianca Adya Myka! 🐱❤️✨
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        let currentQuestionIdx = 0;
+        const questions = [
+            { text: "Baby masih marah ke aku? 🥺", gif: "https://i.pinimg.com/736x/13/b9/f2/13b9f2edb18bdbfd0624e0f2d968cd5e.jpg" },
+            { text: "Baby sayang aku gak? 🤧❤️", gif: "https://i.pinimg.com/736x/13/b9/f2/13b9f2edb18bdbfd0624e0f2d968cd5e.jpg" },
+            { text: "Baby mau lihat sesuatu gak? 👀✨", gif: "https://i.pinimg.com/736x/13/b9/f2/13b9f2edb18bdbfd0624e0f2d968cd5e.jpg" }
+        ];
+        const bgMusic = document.getElementById('bgMusic');
+        const muteBtn = document.getElementById('muteBtn');
+
+        function startWebsite() {
+            bgMusic.play().catch(e => alert("Sila pastikan fail 'superpowers.mp3' ada dalam folder!"));
+            changeScene('scene1', 'scene2');
+            resetButton('noBtn', 'quizBtnContainer');
+        }
+
+        function changeScene(oldId, newId) {
+            document.getElementById(oldId).classList.remove('active');
+            document.getElementById(newId).classList.add('active');
+        }
+
+        // Fungsi lari selamat untuk Phone & PC (Mesti dalam area container)
+        function moveButtonInContainer(btnId, containerId) {
+            const btn = document.getElementById(btnId);
+            const container = document.getElementById(containerId);
+            
+            const maxX = container.clientWidth - btn.clientWidth;
+            const maxY = container.clientHeight - btn.clientHeight;
+            
+            let randomX = Math.floor(Math.random() * maxX);
+            let randomY = Math.floor(Math.random() * maxY);
+
+            // Elakkan daripada bertindih terus dengan button YES kat tengah
+            if (Math.abs(randomX - (container.clientWidth/2 - btn.clientWidth/2)) < 40) {
+                randomX = randomX > container.clientWidth/2 ? randomX + 40 : randomX - 40;
+            }
+
+            btn.style.left = Math.max(0, Math.min(randomX, maxX)) + 'px';
+            btn.style.top = Math.max(0, Math.min(randomY, maxY)) + 'px';
+        }
+
+        function moveNoButton(e) {
+            if(e) e.preventDefault(); // Elak double click kat phone
+            moveButtonInContainer('noBtn', 'quizBtnContainer');
+        }
+
+        function moveNggakButton(e) {
+            if(e) e.preventDefault();
+            moveButtonInContainer('nggakBtn', 'finalBtnContainer');
+        }
+
+        function resetButton(btnId, containerId) {
+            const btn = document.getElementById(btnId);
+            const container = document.getElementById(containerId);
+            btn.style.left = (container.clientWidth - btn.clientWidth) + 'px';
+            btn.style.top = (container.clientHeight/2 - btn.clientHeight/2) + 'px';
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < questions.length) {
+                document.getElementById('questionText').innerText = questions[currentQuestionIdx].text;
+                document.getElementById('questionCat').src = questions[currentQuestionIdx].gif;
+                resetButton('noBtn', 'quizBtnContainer');
+            } else {
+                changeScene('scene2', 'scene3');
+                resetButton('nggakBtn', 'finalBtnContainer');
+            }
+        }
+
+        function showFinal() {
+            changeScene('scene3', 'scene4');
+            triggerHeartRain();
+        }
+
+        function toggleMute() {
+            if (bgMusic.muted) {
+                bgMusic.muted = false;
+                muteBtn.innerText = "🎵";
+            } else {
+                bgMusic.muted = true;
+                muteBtn.innerText = "🔇";
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = ['❤️', '💙', '✨'][Math.floor(Math.random() * 3)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 500);
+
+        function triggerHeartRain() {
+            for(let i=0; i<40; i++) {
+                setTimeout(createHeart, i * 60);
+            }
+        }
+    </script>
+</body>
+</html>
